@@ -38,14 +38,13 @@ static void usage(void)
 static int parse_probability(const char *s, double *out)
 {
     char *end;
-    errno = 0;
+    errno=0;
     double v = strtod(s, &end);
     if (end == s || *end != '\0' || errno != 0 || isnan(v) || v < 0.0 || v > 1.0)
         return -1;
     *out = v;
     return 0;
 }
-
 static int parse_attempts(const char *s, int *out)
 {
     char *end;
@@ -71,7 +70,7 @@ static void parse_args(int argc, char **argv, double *p, int *n)
         case 'n':
             if (parse_attempts(optarg, n) < 0)
                 usage();
-            have_n = 1;
+            have_n=1;
             break;
         default:
             usage();
@@ -119,7 +118,7 @@ static int child_index(pid_t pid)
 static int fork_children(double p, int n, const edge_handle_t edges[NUM_EDGES])
 {
     sigset_t stopset, oldset;
-    int started = 0;
+    int started=0;
 
     stop_signals(&stopset);
 
@@ -177,7 +176,6 @@ int main(int argc, char **argv)
     } else {
         kill_children();
     }
-
     int announced = 0, abnormal = 0;
     sigset_t stopset, oldset;
     stop_signals(&stopset);

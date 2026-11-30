@@ -1,9 +1,3 @@
-# Multilevel message exchange over a noisy channel.
-#
-#   make            build ./start and ./proc
-#   make ipcclean   remove IPC objects left behind by a killed ./start
-#                   (only when no ./start is running)
-#   make clean      remove build outputs
 
 CC      = gcc
 SRCDIR  = src
@@ -32,9 +26,6 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c $(HEADERS) | $(OBJDIR)
 $(OBJDIR):
 	mkdir -p $@
 
-# The keys are ftok(".", 'A'..'D') for the shared memory segments and
-# ftok(".", 'a'..'d') for the semaphore sets (see src/ipc.c), computed here the
-# way glibc's ftok() does: proj_id << 24 | (st_dev & 0xff) << 16 | (st_ino & 0xffff).
 ipcclean:
 	@dev=$$(stat -c %d .); ino=$$(stat -c %i .); found=0; \
 	for proj in 65 66 67 68 97 98 99 100; do \

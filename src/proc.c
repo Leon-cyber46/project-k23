@@ -32,7 +32,7 @@ static void usage(void)
 static void *recv_loop(void *arg)
 {
     (void)arg;
-    int peer = 3 - g_side;
+    int peer =3 - g_side;
     msg_t m;
 
     for (;;) {
@@ -96,11 +96,11 @@ static void input_loop(void)
         if (len > 0 && line[len - 1] == '\r')
             line[--len] = '\0';
 
-        if (len == 0)
+        if (len==0)
             continue;
 
         memset(&m, 0, sizeof m);
-        if (strcmp(line, "TERM") == 0) {
+        if (strcmp(line, "TERM")==0) {
             m.type = MSG_TERM;
             send_down(&m);
             printf("Terminating system...\n");
@@ -109,8 +109,8 @@ static void input_loop(void)
             finish(NULL);
         }
 
-        m.type = MSG_DATA;
-        m.len = (int)len;
+        m.type=MSG_DATA;
+        m.len=(int)len;
         memcpy(m.data, line, len);
         send_down(&m);
     }

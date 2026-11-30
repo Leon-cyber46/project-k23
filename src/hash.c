@@ -8,7 +8,7 @@
 uint32_t fnv1a32(const void *buf, size_t len)
 {
     const unsigned char *p = buf;
-    uint32_t h = FNV_OFFSET_BASIS;
+    uint32_t h=FNV_OFFSET_BASIS;
 
     for (size_t i = 0; i < len; i++) {
         h ^= p[i];

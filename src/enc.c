@@ -74,21 +74,21 @@ static void *tx_loop(void *arg)
     msg_t in, frame, out;
     char csum[CSUM_LEN + 1];
 
-    for (;;) {
+    for(;;){
         if (slot_recv(g_pedge, SLOT_DOWN, &in) < 0)
             ipc_gone();
 
-        if (in.type == MSG_TERM) {
+        if(in.type == MSG_TERM){
             enc_log("TERM from P%d -> forwarding to CHAN, exiting", g_side);
             send_control(MSG_TERM);
             exit(0);
         }
-        if (in.type != MSG_DATA) {
+        if(in.type != MSG_DATA){
             enc_log("ignoring unexpected message type %d from P%d", in.type, g_side);
             continue;
         }
 
-        int textlen = in.len > MAX_TEXT ? MAX_TEXT : in.len;
+        int textlen=in.len > MAX_TEXT ? MAX_TEXT : in.len;
         checksum_hex(in.data, (size_t)textlen, csum);
 
         memset(&frame, 0, sizeof frame);

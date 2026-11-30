@@ -30,13 +30,12 @@ static void chan_log(const char *fmt, ...)
     va_end(ap);
     fprintf(stderr, "%s\n", buf);
 }
-
 int chan_corrupt(msg_t *m, double p, unsigned int *seed)
 {
     int changed = 0;
 
     for (int i = 0; i < m->len; i++) {
-        double u = (double)rand_r(seed) / ((double)RAND_MAX + 1.0);
+        double u=(double)rand_r(seed)/((double)RAND_MAX + 1.0);
         if (u < p) {
             int c = (unsigned char)m->data[i];
             int r = 32 + rand_r(seed) % 94;
@@ -51,7 +50,7 @@ int chan_corrupt(msg_t *m, double p, unsigned int *seed)
 
 static void *run_direction(void *arg)
 {
-    direction_t *d = arg;
+    direction_t *d=arg;
     msg_t m;
 
     for (;;) {
@@ -76,20 +75,19 @@ static void *run_direction(void *arg)
             break;
         }
 
-        if (slot_send(d->to, SLOT_UP, &m) < 0) {
+        if(slot_send(d->to, SLOT_UP, &m) < 0){
             chan_log("IPC structures were removed, exiting");
             exit(0);
         }
     }
     return NULL;
 }
-
 void chan_main(double p, const edge_handle_t edges[NUM_EDGES])
 {
     static direction_t dir[2];
-    unsigned int base = (unsigned int)time(NULL) ^ ((unsigned int)getpid() << 16);
+    unsigned int base=(unsigned int)time(NULL) ^ ((unsigned int)getpid() << 16);
 
-    g_p = p;
+    g_p=p;
 
     dir[0].from = &edges[EDGE_ENC1_CHAN];
     dir[0].to   = &edges[EDGE_CHAN_ENC2];

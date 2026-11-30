@@ -16,9 +16,9 @@ union semun {
 
 static int edge_keys(int edge, key_t *shm_key, key_t *sem_key)
 {
-    *shm_key = ftok(".", 'A' + edge);
-    *sem_key = ftok(".", 'a' + edge);
-    if (*shm_key == (key_t)-1 || *sem_key == (key_t)-1) {
+    *shm_key=ftok(".", 'A' + edge);
+    *sem_key=ftok(".", 'a' + edge);
+    if(*shm_key == (key_t)-1 || *sem_key == (key_t)-1){
         perror("ftok(\".\")");
         return -1;
     }
@@ -27,7 +27,7 @@ static int edge_keys(int edge, key_t *shm_key, key_t *sem_key)
 
 static void report_create_error(const char *what, key_t key)
 {
-    if (errno == EEXIST) {
+    if(errno == EEXIST){
         fprintf(stderr,
                 "start: a %s with key 0x%08x already exists.\n"
                 "       Another ./start is running, or a previous run was killed\n"
@@ -60,7 +60,7 @@ int ipc_create_all(edge_handle_t h[NUM_EDGES])
             goto fail;
         }
 
-        h[i].semid = semget(sem_key, NUM_SEMS, IPC_CREAT | IPC_EXCL | 0600);
+        h[i].semid=semget(sem_key, NUM_SEMS, IPC_CREAT | IPC_EXCL | 0600);
         if (h[i].semid == -1) {
             report_create_error("semaphore set", sem_key);
             goto fail;
@@ -75,7 +75,7 @@ int ipc_create_all(edge_handle_t h[NUM_EDGES])
         memset(h[i].shm, 0, sizeof(edge_t));
 
         unsigned short init[NUM_SEMS];
-        init[DOWN_EMPTY] = 1;
+        init[DOWN_EMPTY]=1;
         init[DOWN_FULL]  = 0;
         init[UP_EMPTY]   = 1;
         init[UP_FULL]    = 0;
